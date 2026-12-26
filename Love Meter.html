@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f8f5ef">
+  <meta name="description" content="A little love, a little laughter, and a lifetime together. Play the Love Meter.">
+  <meta name="application-name" content="Love Meter">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Love Meter">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Love Meter — 80th Marriage Anniversary</title>
+  <style>
+    :root { color-scheme: light; --ink:#292620; --muted:#827b70; --paper:#f8f5f0; --card:#fffdf9; --line:#ece5d9; --orange:#a95842; --green:#58745e; --shadow:0 22px 65px #493b2a14; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100svh; background:var(--paper); color:var(--ink); font-family:ui-rounded,"Avenir Next",Avenir,"Segoe UI",sans-serif; }
+    button { font:inherit; color:inherit; }
+    .shell { min-height:100svh; max-width:960px; margin:auto; padding:clamp(18px,4vw,42px) clamp(16px,5vw,54px) 64px; display:flex; flex-direction:column; }
+    header { display:flex; justify-content:space-between; align-items:center; gap:12px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:780; letter-spacing:-.03em; font-size:17px; }
+    .brand-mark { width:34px; height:34px; border-radius:50%; background:#efe1d9; color:var(--orange); display:grid; place-items:center; font-size:19px; }
+    .years { color:var(--muted); font-size:13px; font-weight:600; }
+    main { width:min(100%,660px); margin:auto; padding:40px 0 54px; }
+    .intro { text-align:center; margin-bottom:26px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.2em; color:var(--orange); font-size:10px; font-weight:800; margin:0 0 14px; }
+    h1 { font-family:Georgia,"Times New Roman",serif; font-size:clamp(39px,8vw,64px); line-height:1; letter-spacing:-.055em; font-weight:500; margin:0; }
+    .subtitle { color:var(--muted); margin:12px 0 0; font-size:15px; }
+    .progress-row { display:flex; justify-content:space-between; color:var(--muted); font-size:12px; font-weight:700; margin:0 4px 9px; }
+    .track { height:4px; background:#e8e2d8; border-radius:9px; overflow:hidden; margin-bottom:17px; }
+    .fill { height:100%; width:0%; background:var(--orange); border-radius:9px; transition:width .25s ease; }
+    .card { background:var(--card); border:1px solid #eee9df; border-radius:30px; box-shadow:var(--shadow); padding:clamp(24px,6vw,48px) clamp(19px,6vw,48px) 27px; text-align:center; touch-action:pan-y; user-select:none; }
+    .q-label { color:#a19d93; text-transform:uppercase; letter-spacing:.14em; font-size:10px; font-weight:800; }
+    .question { margin:20px 0 8px; font-family:Georgia,"Times New Roman",serif; font-size:clamp(25px,6vw,40px); letter-spacing:-.035em; line-height:1.18; font-weight:500; }
+    .tamil { margin:0; color:#68675f; font-size:clamp(19px,4.6vw,26px); line-height:1.5; font-weight:500; }
+    .hint { color:#a19d93; font-size:12px; margin:20px 0 0; }
+    .pick-label { margin:23px 0 10px; font-size:11px; font-weight:800; color:var(--muted); text-transform:uppercase; letter-spacing:.11em; }
+    .choices { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .choice { cursor:pointer; border:1px solid var(--line); background:#fff; border-radius:18px; padding:14px 10px; font-weight:680; font-size:14px; transition:.18s ease; }
+    .choice:hover { border-color:#d9c9b9; transform:translateY(-1px); }
+    .choice.selected { color:var(--green); border-color:#8aa28b; background:#f0f5ef; box-shadow:inset 0 0 0 1px #8aa28b; }
+    .choice .symbol { display:inline-grid; place-items:center; margin-right:5px; width:20px; height:20px; border-radius:50%; font-size:12px; background:#f2eee8; }
+    .choice.selected .symbol { background:#dce8da; }
+    .score-note { min-height:18px; margin:10px 0 0; font-size:12px; color:var(--muted); }
+    .score-note.scored { color:var(--green); font-weight:700; }
+    .nav { display:grid; grid-template-columns:1fr 1fr 1.35fr; gap:9px; margin-top:17px; }
+    .nav button { cursor:pointer; border:1px solid var(--line); background:#fffefa; border-radius:15px; padding:13px 8px; font-size:13px; font-weight:680; }
+    .nav button:disabled { opacity:.38; cursor:default; }
+    .nav .end { background:var(--ink); color:white; border-color:var(--ink); }
+    .swipe-tip { margin:13px 0 0; text-align:center; color:#9b988f; font-size:11px; }
+    .result { display:none; text-align:center; background:var(--card); border:1px solid #eee9df; border-radius:26px; box-shadow:var(--shadow); padding:clamp(30px,8vw,58px) 22px; }
+    .result.show { display:block; }
+    .result-emoji { font-size:43px; }
+    .result h2 { font-family:Georgia,"Times New Roman",serif; font-weight:500; margin:12px 0 5px; font-size:34px; letter-spacing:-.035em; }
+    .result .big { font-size:clamp(50px,12vw,76px); letter-spacing:-.07em; font-weight:800; color:var(--orange); margin:13px 0 0; line-height:1; }
+    .result .outof { color:var(--muted); font-size:14px; margin:7px 0 18px; }
+    .result .message { color:#68675f; margin:0 auto 22px; max-width:390px; line-height:1.6; }
+    .restart { cursor:pointer; background:var(--ink); color:white; border:0; border-radius:13px; padding:13px 20px; font-weight:750; }
+    footer { position:fixed; right:max(15px,env(safe-area-inset-right)); bottom:max(13px,env(safe-area-inset-bottom)); color:#959187; font-size:11px; }
+    @media (max-width:600px) {
+      .shell { padding: max(15px,env(safe-area-inset-top)) 16px 58px; }
+      header { gap:8px; }
+      .brand { gap:7px; font-size:15px; }
+      .brand-mark { width:30px; height:30px; }
+      .years { font-size:11px; text-align:right; }
+      main { padding:clamp(24px,7vh,45px) 0 28px; }
+      .intro { margin-bottom:22px; }
+      .eyebrow { font-size:9px; }
+      .subtitle { font-size:14px; }
+      .card { border-radius:22px; padding:25px 18px 22px; }
+      .question { margin-top:17px; }
+      .hint { margin-top:16px; }
+      .pick-label { margin-top:18px; }
+      .choice { min-height:48px; }
+      .nav { position:sticky; bottom:max(8px,env(safe-area-inset-bottom)); z-index:1; }
+      .nav button { min-height:46px; }
+      footer { font-size:10px; }
+    }
+    @media (max-width:360px) {
+      .shell { padding-left:12px; padding-right:12px; }
+      .nav { grid-template-columns:1fr 1fr 1.2fr; gap:6px; }
+      .nav button { padding-left:4px; padding-right:4px; font-size:12px; }
+    }
+    @media (min-width:900px) { .shell { max-width:1080px; } main { width:min(100%,700px); } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto!important; transition:none!important; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">♡</span> Love Meter</div>
+      <div class="years">80<sup>th</sup> marriage</div>
+    </header>
+    <main>
+      <section class="intro" id="intro">
+        <p class="eyebrow">Celebrating a lifetime of love</p>
+        <h1>Love Meter</h1>
+        <p class="subtitle">How well do you know your favourite person?</p>
+      </section>
+      <div id="game">
+        <div class="progress-row"><span id="counter">01 / 30</span><span id="points">0 points</span></div>
+        <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+        <section class="card" id="card" aria-live="polite">
+          <div class="q-label">Question <span id="qnum">01</span></div>
+          <h2 class="question" id="question"></h2>
+          <p class="tamil" id="tamil" lang="ta"></p>
+          <p class="hint">Point to your answer together ✨</p>
+          <p class="pick-label">Who is it?</p>
+          <div class="choices" role="group" aria-label="Choose who the answer is">
+            <button class="choice" id="husband" aria-pressed="false"><span class="symbol">♡</span> Husband</button>
+            <button class="choice" id="wife" aria-pressed="false"><span class="symbol">♡</span> Wife</button>
+          </div>
+          <p class="score-note" id="score-note">Choose the answer you both agree on to earn 1 point.</p>
+        </section>
+        <nav class="nav" aria-label="Question navigation">
+          <button id="prev" aria-label="Previous question">← Back</button>
+          <button id="next" aria-label="Next question">Next →</button>
+          <button class="end" id="end">End game</button>
+        </nav>
+        <p class="swipe-tip">Swipe right for next · swipe left to go back</p>
+      </div>
+      <section class="result" id="result" aria-live="polite">
+        <div class="result-emoji">🥂</div>
+        <h2>Love looks good on you.</h2>
+        <div class="big" id="final-score">0</div>
+        <p class="outof" id="final-outof">out of 30 points</p>
+        <p class="message" id="message"></p>
+        <button class="restart" id="restart">↻ Play again</button>
+      </section>
+    </main>
+  </div>
+  <footer>Developed with love by Harin Raam</footer>
+  <script>
+    const questions = [
+      ["Who loves the other more?", "யாருக்கு யார் மீது அதிக அன்பு?"],
+      ["Who is more likely to say sorry first?", "யார் முதலில் மன்னிப்பு கேட்பார்கள்?"],
+      ["Who says ‘thank you’ more often?", "யார் அடிக்கடி ‘நன்றி’ சொல்வார்கள்?"],
+      ["Who wakes up first in the morning?", "காலையில் முதலில் எழுந்திருப்பவர் யார்?"],
+      ["Who is kinder to everyone around them?", "சுற்றியுள்ள அனைவரிடமும் அதிக அன்பாக இருப்பவர் யார்?"],
+      ["Who makes the other laugh more?", "யார் மற்றவரை அதிகம் சிரிக்க வைப்பார்கள்?"],
+      ["Who is more romantic?", "யார் அதிகம் காதல் உணர்வுடன் இருப்பார்கள்?"],
+      ["Who takes longer to get ready?", "தயாராக அதிக நேரம் எடுத்துக்கொள்பவர் யார்?"],
+      ["Who is more likely to forget where they put something?", "ஒரு பொருளை எங்கே வைத்தோம் என்று அதிகம் மறப்பவர் யார்?"],
+      ["Who makes the best cup of tea or coffee?", "யார் சிறந்த தேநீர் அல்லது காபி போடுவார்கள்?"],
+      ["Who is the better cook?", "யார் சிறந்த சமையல்காரர்?"],
+      ["Who is more likely to start a conversation with a stranger?", "புதியவரிடம் முதலில் பேசத் தொடங்குபவர் யார்?"],
+      ["Who is more patient?", "யார் அதிக பொறுமையுடன் இருப்பார்கள்?"],
+      ["Who tells the best stories?", "யார் சிறந்த கதைகள் சொல்வார்கள்?"],
+      ["Who is more likely to sing around the house?", "வீட்டில் பாடிக்கொண்டிருப்பவர் யார்?"],
+      ["Who is the better dancer?", "யார் சிறந்த நடனக் கலைஞர்?"],
+      ["Who keeps things more organised?", "யார் பொருட்களை ஒழுங்காக வைத்திருப்பார்கள்?"],
+      ["Who is more adventurous with food?", "புதிய உணவுகளை முயற்சி செய்ய விரும்புபவர் யார்?"],
+      ["Who gives the best advice?", "யார் சிறந்த ஆலோசனை வழங்குவார்கள்?"],
+      ["Who is more likely to stay up late?", "யார் இரவு நேரம் வரை விழித்திருப்பார்கள்?"],
+      ["Who remembers birthdays and anniversaries better?", "பிறந்தநாள் மற்றும் திருமண நாளை நன்றாக நினைவில் வைத்திருப்பவர் யார்?"],
+      ["Who is more sentimental?", "யார் அதிக உணர்ச்சிவசப்படுவார்கள்?"],
+      ["Who is more likely to share their food?", "தங்களுடைய உணவைப் பகிர்ந்து கொடுப்பவர் யார்?"],
+      ["Who is the better bargain hunter?", "குறைந்த விலையில் நல்ல பொருள் வாங்குவதில் சிறந்தவர் யார்?"],
+      ["Who is more likely to plan a surprise?", "யார் ஆச்சரியப் பரிசு அல்லது நிகழ்ச்சி திட்டமிடுவார்கள்?"],
+      ["Who talks more during a film?", "படம் பார்க்கும்போது அதிகம் பேசுபவர் யார்?"],
+      ["Who is more likely to say ‘let’s go for a walk’?", "‘நடக்கப் போகலாம்’ என்று சொல்பவர் யார்?"],
+      ["Who is the first to notice when the other needs cheering up?", "மற்றவருக்கு ஆறுதல் தேவை என்பதை முதலில் கவனிப்பவர் யார்?"],
+      ["Who has changed the most since you first met?", "முதலில் சந்தித்ததிலிருந்து அதிகம் மாறியவர் யார்?"],
+      ["Who would choose the other all over again?", "மீண்டும் தேர்வு செய்ய வேண்டுமென்றால் யார் மற்றவரையே தேர்வு செய்வார்கள்?"]
+    ];
+    const answers = Array(questions.length).fill(null);
+    let current = 0;
+    const $ = id => document.getElementById(id);
+    const score = () => answers.filter(Boolean).length;
+    function render() {
+      $('counter').textContent = `${String(current + 1).padStart(2,'0')} / ${questions.length}`;
+      $('qnum').textContent = String(current + 1).padStart(2,'0');
+      $('question').textContent = questions[current][0];
+      $('tamil').textContent = questions[current][1];
+      $('points').textContent = `${score()} ${score() === 1 ? 'point' : 'points'}`;
+      $('fill').style.width = `${((current + 1) / questions.length) * 100}%`;
+      $('prev').disabled = current === 0;
+      $('next').textContent = current === questions.length - 1 ? 'Done →' : 'Next →';
+      for (const [id, value] of [['husband','husband'],['wife','wife']]) {
+        const selected = answers[current] === value;
+        $(id).classList.toggle('selected', selected);
+        $(id).setAttribute('aria-pressed', selected);
+      }
+      $('score-note').textContent = answers[current] ? 'Lovely — you both agree! 1 point ✨' : 'Choose the answer you both agree on to earn 1 point.';
+      $('score-note').classList.toggle('scored', Boolean(answers[current]));
+    }
+    function move(delta) { current = Math.max(0, Math.min(questions.length - 1, current + delta)); render(); }
+    function endGame() {
+      const total = score();
+      $('game').style.display = 'none'; $('intro').style.display = 'none'; $('result').classList.add('show');
+      $('final-score').textContent = total;
+      $('final-outof').textContent = `out of ${questions.length} points`;
+      $('message').textContent = total === questions.length ? 'A perfect match — 80 years together and still perfectly in sync!' : total >= 23 ? 'So in sync after all these years. Here’s to many more!' : total >= 14 ? 'A lifetime of love, with a few fun surprises still in the mix.' : 'The best part? You still get to keep learning each other.';
+    }
+    $('husband').addEventListener('click', () => { answers[current] = 'husband'; render(); });
+    $('wife').addEventListener('click', () => { answers[current] = 'wife'; render(); });
+    $('prev').addEventListener('click', () => move(-1));
+    $('next').addEventListener('click', () => current === questions.length - 1 ? endGame() : move(1));
+    $('end').addEventListener('click', endGame);
+    $('restart').addEventListener('click', () => { answers.fill(null); current = 0; $('game').style.display = ''; $('intro').style.display = ''; $('result').classList.remove('show'); render(); });
+    let startX = null, startY = null;
+    $('card').addEventListener('touchstart', e => { const t = e.changedTouches[0]; startX = t.clientX; startY = t.clientY; }, {passive:true});
+    $('card').addEventListener('touchend', e => { if (startX === null) return; const t = e.changedTouches[0], dx = t.clientX - startX, dy = t.clientY - startY; if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.2) move(dx < 0 ? 1 : -1); startX = startY = null; }, {passive:true});
+    // Cache the app shell when served over HTTPS or localhost so it can reopen offline.
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    }
+    let mouseX = null;
+    $('card').addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') mouseX = e.clientX; });
+    $('card').addEventListener('pointerup', e => { if (e.pointerType === 'mouse' && mouseX !== null) { const dx = e.clientX - mouseX; if (Math.abs(dx) > 65) move(dx < 0 ? 1 : -1); mouseX = null; } });
+    document.addEventListener('keydown', e => { if ($('game').style.display === 'none') return; if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); });
+    render();
+  </script>
+</body>
+</html>
